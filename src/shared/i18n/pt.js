@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Cores e tons de branco",
     ed_show_effects: "Efeitos",
     ed_show_members: "Luzes do grupo",
+    ed_show_hue_scenes: "Cenas Hue da divisão",
     ed_animations: "Animações",
     ed_show_controls: "Comandos",
     ed_title_helper: "Vazio: o nome da luz",

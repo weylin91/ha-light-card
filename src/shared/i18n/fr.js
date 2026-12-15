@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Couleurs et blancs",
     ed_show_effects: "Effets",
     ed_show_members: "Lumières du groupe",
+    ed_show_hue_scenes: "Scènes Hue de la pièce",
     ed_animations: "Animations",
     ed_show_controls: "Commandes",
     ed_title_helper: "Vide : le nom de la lumière",

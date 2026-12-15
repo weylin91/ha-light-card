@@ -21,6 +21,8 @@ export const makeHass = ({ lamp = "on", brightness = 178, mode = "color_temp", k
       "light.dining_right": { area_id: "dining", platform: "hue" },
       "light.window_garland": { area_id: "living", platform: "tuya" },
       "light.hidden": { area_id: "living", platform: "hue", hidden: true },
+      "scene.dining_dimmed": { area_id: "dining", platform: "hue" },
+      "scene.living_bright": { area_id: "living", platform: "hue" },
     },
     states: {
       "light.floor_lamp": st("light.floor_lamp", lamp, {
@@ -40,6 +42,8 @@ export const makeHass = ({ lamp = "on", brightness = 178, mode = "color_temp", k
       "light.window_garland": st("light.window_garland", "on", { friendly_name: "Window garland", supported_color_modes: ["onoff"], color_mode: "onoff" }),
       "light.hidden": st("light.hidden", "on", { friendly_name: "Hidden", ...CT }),
       "switch.reading_lamp": st("switch.reading_lamp", "off", { friendly_name: "Reading lamp" }),
+      "scene.dining_dimmed": st("scene.dining_dimmed", "unknown", { friendly_name: "Dimmed", group_name: "Dining room", group_type: "room" }),
+      "scene.living_bright": st("scene.living_bright", "unknown", { friendly_name: "Bright", group_name: "Living room", group_type: "room" }),
       "scene.relax": st("scene.relax", "unknown", { friendly_name: "Relax" }),
     },
     calls,

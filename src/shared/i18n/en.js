@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Colours and white tones",
     ed_show_effects: "Effects",
     ed_show_members: "Lights of the group",
+    ed_show_hue_scenes: "Hue scenes of the room",
     ed_animations: "Animations",
     ed_show_controls: "Controls",
     ed_title_helper: "Empty: the light's name",

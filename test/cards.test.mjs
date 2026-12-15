@@ -134,6 +134,29 @@ test("groups: a light group's members as tiles and as the cluster's pendants; a 
   assert.deepEqual(json(hass.calls.at(-1)), ["light", "turn_off", { entity_id: ["light.dining_left", "light.dining_right"] }]);
 });
 
+test("area: the lights of an area as one, with the Hue scenes of that area", () => {
+  const card = make("light-card", { area: "dining" });
+  const m = card._items;
+  assert.equal(m.name, "Dining room");
+  assert.deepEqual(json(m.members.map((x) => x.id)), ["light.dining_left", "light.dining_center", "light.dining_right"]);
+  assert.deepEqual(json(m.scenes), ["scene.dining_dimmed"]);
+  const html = card.shadowRoot.innerHTML;
+  assert.match(html, /data-scene="scene.dining_dimmed"/);
+  assert.doesNotMatch(html, /scene.living_bright/);
+  const off = make("light-card", { area: "dining", show_hue_scenes: false });
+  assert.deepEqual(json(off._items.scenes), []);
+});
+
+test("hue: a room or zone group gets the Hue scenes of its room, besides the configured ones", () => {
+  const hass = makeHass();
+  hass.states["light.dining_pendants"].attributes.is_hue_group = true;
+  hass.states["light.dining_pendants"].attributes.friendly_name = "Dining room";
+  const card = make("light-card", { entity: "light.dining_pendants", scenes: ["scene.relax"] }, hass);
+  assert.deepEqual(json(card._items.scenes), ["scene.relax", "scene.dining_dimmed"]);
+  // A plain light does not borrow the scenes of its room.
+  assert.deepEqual(json(make("light-card", LAMP)._items.scenes), []);
+});
+
 test("no light: says so", () => {
   const card = make("light-card", {}, makeHass({ states: {}, entities: {} }));
   assert.match(card.shadowRoot.innerHTML, /No light found/);

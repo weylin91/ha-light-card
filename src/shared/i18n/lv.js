@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Krāsas un baltās nokrāsas",
     ed_show_effects: "Efekti",
     ed_show_members: "Grupas gaismas",
+    ed_show_hue_scenes: "Telpas Hue ainas",
     ed_animations: "Animācijas",
     ed_show_controls: "Vadība",
     ed_title_helper: "Tukšs: gaismas nosaukums",

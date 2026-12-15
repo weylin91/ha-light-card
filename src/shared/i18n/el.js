@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Χρώματα και τόνοι λευκού",
     ed_show_effects: "Εφέ",
     ed_show_members: "Φώτα της ομάδας",
+    ed_show_hue_scenes: "Σκηνές Hue του δωματίου",
     ed_animations: "Κινούμενα σχέδια",
     ed_show_controls: "Χειρισμός",
     ed_title_helper: "Κενό: το όνομα του φωτός",

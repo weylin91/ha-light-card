@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Farben und Weißtöne",
     ed_show_effects: "Effekte",
     ed_show_members: "Lichter der Gruppe",
+    ed_show_hue_scenes: "Hue-Szenen des Raums",
     ed_animations: "Animationen",
     ed_show_controls: "Bedienelemente",
     ed_title_helper: "Leer: der Name des Lichts",

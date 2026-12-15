@@ -6,7 +6,7 @@ import { LC_SVG, lcIcon, lcRoom, lcScene } from "./rooms.js";
 export class LightCard extends RcCard {
   static tag = "light-card";
   static i18n = LC_I18N;
-  static defaults = { illustration: true, illustration_theme: "auto", kind: "auto", show_colors: true, show_effects: true, show_members: true, animations: true, show_controls: true };
+  static defaults = { illustration: true, illustration_theme: "auto", kind: "auto", show_colors: true, show_effects: true, show_members: true, show_hue_scenes: true, animations: true, show_controls: true };
 
   // The most likely light of the home: a light that dims.
   static getStubConfig(hass) {
@@ -25,7 +25,7 @@ export class LightCard extends RcCard {
   _entityId() {
     const c = this._config;
     if (c.entity) return c.entity;
-    if (c.entities?.length) return null;
+    if (c.entities?.length || c.area) return null;
     const h = this._hass;
     return rcMemo((this._memo ||= {}), "lights", [h.entities], () => lcLights(h))[0];
   }
@@ -59,6 +59,28 @@ export class LightCard extends RcCard {
     return { powerId: pid, power: text };
   }
 
+  // The lights of the configured area: the visible lights of the area that are not groups (a group's lights are
+  // already listed, a Hue room or zone would show them twice).
+  _areaLights() {
+    const h = this._hass;
+    return this._areaIds().filter((id) => id.startsWith("light.") && h.states[id] && !Array.isArray(h.states[id].attributes.entity_id) && !h.entities[id].entity_category);
+  }
+
+  // The Hue scenes of the light group (a Hue room or zone) or of the area: the scene entities of the Hue integration
+  // whose `group_name` is the name of the room or of the area, so every scene of the room is one tap away.
+  _hueScenes(st, area) {
+    const h = this._hass;
+    if (this._config.show_hue_scenes === false) return [];
+    const names = [st?.attributes.is_hue_group ? st.attributes.friendly_name : null, area].filter(Boolean).map((n) => n.toLowerCase());
+    if (!names.length) return [];
+    return rcMemo((this._memo ||= {}), `hue:${names.join("|")}`, [h.entities, h.states], () =>
+      Object.keys(h.entities || {}).filter((e) => {
+        const a = e.startsWith("scene.") && h.entities[e].platform === "hue" && h.states[e]?.attributes;
+        return a && names.includes(String(a.group_name ?? "").toLowerCase());
+      }),
+    );
+  }
+
   // A member of the group as a { id, name, on, level, color } for its tile and its part of the fixture.
   _member(id, group = "") {
     const h = this._hass;
@@ -81,13 +103,15 @@ export class LightCard extends RcCard {
     const c = this._config;
     const id = this._entityId();
     const st = id ? h.states[id] : undefined;
-    const listed = (c.entities || []).map((e) => (typeof e === "string" ? e : e?.entity)).filter((e) => h.states[e]);
+    const configured = (c.entities || []).map((e) => (typeof e === "string" ? e : e?.entity)).filter((e) => h.states[e]);
+    const listed = configured.length || id || !c.area ? configured : this._areaLights();
     const groupIds = listed.length ? listed : Array.isArray(st?.attributes.entity_id) ? st.attributes.entity_id.filter((e) => h.states[e]) : [];
     const members = groupIds.map((e) => this._member(e, st?.attributes.friendly_name || c.title || ""));
     const lead = st || (listed[0] ? h.states[listed[0]] : undefined);
     const caps = lcCaps(lead);
     const dev = id && h.devices?.[h.entities?.[id]?.device_id];
-    const name = c.title || st?.attributes.friendly_name || dev?.name || this._t("title");
+    const areaName = c.area ? h.areas?.[c.area]?.name : undefined;
+    const name = c.title || st?.attributes.friendly_name || (!st && areaName) || dev?.name || this._t("title");
     const kind = c.kind && c.kind !== "auto" && LC_KINDS.includes(c.kind) ? c.kind : lcKindOf([name, id, ...groupIds].filter(Boolean).join(" "));
     const on = st ? st.state === "on" : members.some((m) => m.on);
     const level = on ? (st && caps.dim && st.attributes.brightness != null ? st.attributes.brightness / 255 : members.length && !st ? Math.max(...members.filter((m) => m.on).map((m) => m.level)) : 1) : 0;
@@ -99,7 +123,7 @@ export class LightCard extends RcCard {
     // A tree or a garland that plays an effect, or has no colour of its own (an on/off light, a switch), is multicoloured.
     const festive = (kind === "tree" || kind === "garland") && (!!effect || (!caps.color && !caps.ct));
     const parts = many ? members.map((m) => ({ on: m.on, color: m.color, level: m.level })) : [{ on, color, level, festive }];
-    const area = h.areas?.[h.entities?.[id || listed[0]]?.area_id ?? dev?.area_id]?.name;
+    const area = areaName || h.areas?.[h.entities?.[id || listed[0]]?.area_id ?? dev?.area_id]?.name;
     const offline = st ? rcUnavailable(st) : listed.length ? members.every((m) => m.unavailable) : true;
     return {
       id: id || listed[0],
@@ -120,6 +144,7 @@ export class LightCard extends RcCard {
       colorMode: a.color_mode,
       effect,
       members,
+      scenes: [...new Set([...(c.scenes || []).map((x) => (typeof x === "string" ? x : x?.entity)), ...this._hueScenes(st, areaName)])].filter((x) => h.states[x]),
       parts,
       lit: members.filter((m) => m.on).length,
       ...this._power(id),
@@ -312,7 +337,7 @@ export class LightCard extends RcCard {
     if (c.show_effects !== false && m.caps.effects.length)
       for (const e of m.caps.effects.filter((x) => !/^(none|off)$/i.test(x)).slice(0, 8))
         chips.push(`<button class="chip${m.effect === e ? " on" : ""}" data-effect="${rcEsc(e)}" data-k="e-${rcEsc(e)}">${lcIcon(LC_SVG.sparkle)}<span>${rcEsc(e)}</span></button>`);
-    for (const s of (c.scenes || []).map((x) => (typeof x === "string" ? x : x?.entity)).filter((x) => this._hass.states[x]))
+    for (const s of m.scenes)
       chips.push(`<button class="chip" data-scene="${rcEsc(s)}" data-k="s-${rcEsc(s)}">${lcIcon(LC_SVG.scene)}<span>${rcEsc(this._hass.states[s].attributes.friendly_name || s)}</span></button>`);
     if (chips.length) out.push(`<div class="chips">${chips.join("")}</div>`);
     return out.join("");
@@ -334,7 +359,7 @@ export class LightCard extends RcCard {
     const banner = c.illustration !== false;
     const night = banner && this._night();
     const status = m.none ? "" : this._status(m);
-    const parts = [m.none, m.state, m.kind, m.name, m.sub, m.level, m.color, m.kelvin, m.effect, m.members, m.parts, m.caps, m.power, banner, night, this._dark(), this._lang()];
+    const parts = [m.none, m.state, m.kind, m.name, m.sub, m.level, m.color, m.kelvin, m.effect, m.members, m.scenes, m.parts, m.caps, m.power, banner, night, this._dark(), this._lang()];
     if (!this._changed(parts)) return;
     const sub = m.sub ? `<div class="subt">${rcEsc(m.sub)}</div>` : "";
     const head = banner

@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Barvy a odstíny bílé",
     ed_show_effects: "Efekty",
     ed_show_members: "Světla skupiny",
+    ed_show_hue_scenes: "Scény Hue místnosti",
     ed_animations: "Animace",
     ed_show_controls: "Ovládání",
     ed_title_helper: "Prázdné: název světla",

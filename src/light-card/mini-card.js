@@ -69,7 +69,7 @@ export class LightMiniCard extends rcMini(
 export const LightMiniCardEditor = rcEditor({
   card: LightMiniCard,
   helpers: LC_HELPERS,
-  schema: lcSchema(["show_title", "illustration", "show_colors", "show_effects", "show_members", "animations", "show_controls", "zoom"]),
+  schema: lcSchema(["show_title", "illustration", "show_colors", "show_effects", "show_members", "show_hue_scenes", "animations", "show_controls", "zoom"]),
 });
 
 rcRegister(

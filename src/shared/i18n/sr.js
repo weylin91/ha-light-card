@@ -81,6 +81,7 @@ export default {
     ed_show_colors: "Боје и нијансе беле",
     ed_show_effects: "Ефекти",
     ed_show_members: "Светла групе",
+    ed_show_hue_scenes: "Hue сцене просторије",
     ed_animations: "Анимације",
     ed_show_controls: "Команде",
     ed_title_helper: "Празно: име светла",

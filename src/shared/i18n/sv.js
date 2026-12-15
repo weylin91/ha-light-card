@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Färger och vita toner",
     ed_show_effects: "Effekter",
     ed_show_members: "Gruppens lampor",
+    ed_show_hue_scenes: "Hue-scener i rummet",
     ed_animations: "Animationer",
     ed_show_controls: "Reglage",
     ed_title_helper: "Tomt: ljusets namn",

@@ -81,6 +81,7 @@ export default {
     ed_show_colors: "Boje i nijanse bele",
     ed_show_effects: "Efekti",
     ed_show_members: "Svetla grupe",
+    ed_show_hue_scenes: "Hue scene prostorije",
     ed_animations: "Animacije",
     ed_show_controls: "Komande",
     ed_title_helper: "Prazno: ime svetla",

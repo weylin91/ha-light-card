@@ -80,6 +80,7 @@ export default {
     ed_show_colors: "Farver og hvide toner",
     ed_show_effects: "Effekter",
     ed_show_members: "Gruppens lys",
+    ed_show_hue_scenes: "Hue-scener i rummet",
     ed_animations: "Animationer",
     ed_show_controls: "Betjening",
     ed_title_helper: "Tom: lysets navn",

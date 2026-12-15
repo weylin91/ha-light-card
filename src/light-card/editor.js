@@ -4,6 +4,7 @@ import { LightCard } from "./card.js";
 export const lcSchema = (booleans) => (lang) => [
   { name: "entity", selector: { entity: { domain: ["light", "switch"] } } },
   { name: "power_entity", selector: { entity: { domain: "sensor", device_class: "power" } } },
+  { name: "area", selector: { area: {} } },
   { name: "entities", selector: { entity: { domain: "light", multiple: true } } },
   { name: "title", selector: { text: {} } },
   { name: "navigation_path", selector: { navigation: {} } },
@@ -24,7 +25,7 @@ export const LC_HELPERS = ["tap_action", "hold_action", "entity", "power_entity"
 export const LightCardEditor = rcEditor({
   card: LightCard,
   helpers: LC_HELPERS,
-  schema: lcSchema(["show_title", "illustration", "show_colors", "show_effects", "show_members", "animations", "show_controls"]),
+  schema: lcSchema(["show_title", "illustration", "show_colors", "show_effects", "show_members", "show_hue_scenes", "animations", "show_controls"]),
 });
 
 rcRegister(

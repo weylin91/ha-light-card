@@ -162,6 +162,7 @@ entity: light.christmas_tree
 |---|---|---|---|---|
 | `entity` | both | string | the first light found | A light, a light group, or the switch of a lamp |
 | `power_entity` | both | string | the power sensor of the light's device (when it has only one) | A power sensor (`device_class: power`) shown while the light is on |
+| `area` | both | string | | A Home Assistant area (its id): its lights are shown as one, each with its tile, titled with the area's name — a Hue room or zone's own group light is left out, its bulbs are listed instead |
 | `entities` | both | list | | Several lights shown as one (instead of `entity`), each with its tile |
 | `title` | both | string | the light's name | Card title |
 | `show_title` | both | boolean | `true` | Show the title |
@@ -170,6 +171,7 @@ entity: light.christmas_tree
 | `hold_action` | mini | action | `more-info` | What a long press on the mini card does |
 | `kind` | both | string | `auto` | The fixture (see the table above); `auto` finds it from the name |
 | `scenes` | both | list | | Scenes recalled from the card |
+| `show_hue_scenes` | both | boolean | `true` | The [Philips Hue](https://www.home-assistant.io/integrations/hue/) scenes of the room: those of a Hue room or zone `entity`, or of the `area` (scenes whose Hue room has the area's name), added to `scenes` |
 | `colors` | both | list | six colours | Advanced (YAML): favourite colours, as `#rrggbb` or `[r, g, b]` (up to 8) |
 | `illustration` | both | boolean | `true` | The illustrated header (`false`: the classic header) |
 | `illustration_theme` | both | string | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
@@ -219,10 +221,11 @@ entity: light.christmas_tree
 
 ## How it works
 
-- **Light**: `entity`, else the first light of the home that dims (groups and hidden lights last), or the lights of `entities`
+- **Light**: `entity`, else the lights of `area`, else the first light of the home that dims (groups and hidden lights last), or the lights of `entities`
 - **What it can do**, from its supported colour modes: dimming (any mode but on/off), a colour temperature (`color_temp`, within its `min_color_temp_kelvin` – `max_color_temp_kelvin`), colours (`hs`, `xy`, `rgb`, `rgbw`, `rgbww`), and its `effect_list`
 - **Its colour**: the RGB it reports, else the colour of its colour temperature (black body), else a warm white
 - **Actions**: `light.turn_on` with `brightness_pct`, `color_temp_kelvin`, `rgb_color` or `effect`, `light.turn_off`, `light.toggle` (on every light of `entities` at once), `homeassistant.toggle` for a group's tile or a lamp on a switch, `scene.turn_on`; nothing else
+- **Hue scenes**: the `scene` entities of the Hue integration whose `group_name` is the name of the Hue room or zone (`entity` with `is_hue_group`) or of the `area`
 
 ## Development
 
