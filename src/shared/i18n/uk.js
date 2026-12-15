@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Ефекти",
     ed_show_members: "Світильники групи",
     ed_show_hue_scenes: "Сцени Hue кімнати",
+    ed_exclude: "Приховані світильники",
+    ed_exclude_scenes: "Приховані сцени",
     ed_animations: "Анімації",
     ed_show_controls: "Керування",
     ed_title_helper: "Порожньо: назва світильника",

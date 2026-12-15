@@ -152,6 +152,15 @@ test("area: the lights of an area as one, with the Hue scenes of that area", () 
   assert.deepEqual(json(off._items.scenes), []);
 });
 
+test("exclude, exclude_scenes: lights and scenes left out, for an area, a group or a list", () => {
+  const ids = (c) => json(make("light-card", c)._items.members.map((x) => x.id));
+  assert.deepEqual(ids({ area: "dining", exclude: ["light.dining_center"] }), ["light.dining_left", "light.dining_right"]);
+  assert.deepEqual(ids({ entity: "light.dining_pendants", exclude: ["light.dining_left"] }), ["light.dining_center", "light.dining_right"]);
+  assert.deepEqual(ids({ entities: ["light.dining_left", "light.dining_right"], exclude: ["light.dining_left"] }), ["light.dining_right"]);
+  assert.deepEqual(json(make("light-card", { area: "dining", exclude_scenes: ["scene.dining_dimmed"] })._items.scenes), []);
+  assert.deepEqual(json(make("light-card", { ...LAMP, scenes: ["scene.relax"], exclude_scenes: ["scene.relax"] })._items.scenes), []);
+});
+
 test("hue: a room or zone group gets the Hue scenes of its room, besides the configured ones", () => {
   const hass = makeHass();
   hass.states["light.dining_pendants"].attributes.is_hue_group = true;

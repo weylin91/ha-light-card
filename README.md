@@ -164,6 +164,8 @@ entity: light.christmas_tree
 | `power_entity` | both | string | the power sensor of the light's device (when it has only one) | A power sensor (`device_class: power`) shown while the light is on |
 | `area` | both | string | | A Home Assistant area (its id): its lights are shown as one, each with its tile, titled with the area's name — a Hue room or zone's own group light is left out, its bulbs are listed instead |
 | `entities` | both | list | | Several lights shown as one (instead of `entity`), each with its tile |
+| `exclude` | both | list | | Lights left out of the card: the lights of the `area`, of the group or of `entities` that are not shown |
+| `exclude_scenes` | both | list | | Scenes left out of the chips, Hue scenes included |
 | `title` | both | string | the light's name | Card title |
 | `show_title` | both | boolean | `true` | Show the title |
 | `navigation_path` | both | string | | A tap on the header opens this dashboard path |

@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Efecte",
     ed_show_members: "Luminile grupului",
     ed_show_hue_scenes: "Scenele Hue ale camerei",
+    ed_exclude: "Lumini ascunse",
+    ed_exclude_scenes: "Scene ascunse",
     ed_animations: "Animații",
     ed_show_controls: "Comenzi",
     ed_title_helper: "Gol: numele luminii",

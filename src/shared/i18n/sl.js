@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Učinki",
     ed_show_members: "Luči skupine",
     ed_show_hue_scenes: "Prizori Hue prostora",
+    ed_exclude: "Skrite luči",
+    ed_exclude_scenes: "Skrite scene",
     ed_animations: "Animacije",
     ed_show_controls: "Upravljanje",
     ed_title_helper: "Prazno: ime luči",

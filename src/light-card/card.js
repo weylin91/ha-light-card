@@ -115,9 +115,10 @@ export class LightCard extends RcCard {
     const c = this._config;
     const id = this._entityId();
     const st = id ? h.states[id] : undefined;
-    const configured = (c.entities || []).map((e) => (typeof e === "string" ? e : e?.entity)).filter((e) => h.states[e]);
+    const hidden = new Set(c.exclude || []);
+    const configured = (c.entities || []).map((e) => (typeof e === "string" ? e : e?.entity)).filter((e) => h.states[e] && !hidden.has(e));
     const listed = configured.length || id || !c.area ? configured : this._areaLights();
-    const groupIds = listed.length ? listed : Array.isArray(st?.attributes.entity_id) ? st.attributes.entity_id.filter((e) => h.states[e]) : [];
+    const groupIds = listed.length ? listed : Array.isArray(st?.attributes.entity_id) ? st.attributes.entity_id.filter((e) => h.states[e] && !hidden.has(e)) : [];
     const members = groupIds.map((e) => this._member(e, st?.attributes.friendly_name || c.title || ""));
     const lead = st || (listed[0] ? h.states[listed[0]] : undefined);
     const caps = lcCaps(lead);
@@ -156,7 +157,7 @@ export class LightCard extends RcCard {
       colorMode: a.color_mode,
       effect,
       members,
-      scenes: [...new Set([...(c.scenes || []).map((x) => (typeof x === "string" ? x : x?.entity)), ...this._hueScenes(st, c.area)])].filter((x) => h.states[x]),
+      scenes: [...new Set([...(c.scenes || []).map((x) => (typeof x === "string" ? x : x?.entity)), ...this._hueScenes(st, c.area)])].filter((x) => h.states[x] && !(c.exclude_scenes || []).includes(x)),
       parts,
       lit: members.filter((m) => m.on).length,
       ...this._power(id),

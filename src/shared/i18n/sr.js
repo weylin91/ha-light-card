@@ -82,6 +82,8 @@ export default {
     ed_show_effects: "Ефекти",
     ed_show_members: "Светла групе",
     ed_show_hue_scenes: "Hue сцене просторије",
+    ed_exclude: "Скривена светла",
+    ed_exclude_scenes: "Скривене сцене",
     ed_animations: "Анимације",
     ed_show_controls: "Команде",
     ed_title_helper: "Празно: име светла",

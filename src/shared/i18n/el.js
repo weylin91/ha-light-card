@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Εφέ",
     ed_show_members: "Φώτα της ομάδας",
     ed_show_hue_scenes: "Σκηνές Hue του δωματίου",
+    ed_exclude: "Κρυφά φώτα",
+    ed_exclude_scenes: "Κρυφές σκηνές",
     ed_animations: "Κινούμενα σχέδια",
     ed_show_controls: "Χειρισμός",
     ed_title_helper: "Κενό: το όνομα του φωτός",

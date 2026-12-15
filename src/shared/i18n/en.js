@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Effects",
     ed_show_members: "Lights of the group",
     ed_show_hue_scenes: "Hue scenes of the room",
+    ed_exclude: "Hidden lights",
+    ed_exclude_scenes: "Hidden scenes",
     ed_animations: "Animations",
     ed_show_controls: "Controls",
     ed_title_helper: "Empty: the light's name",

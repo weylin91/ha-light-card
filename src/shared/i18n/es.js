@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Efectos",
     ed_show_members: "Luces del grupo",
     ed_show_hue_scenes: "Escenas Hue de la habitación",
+    ed_exclude: "Luces ocultas",
+    ed_exclude_scenes: "Escenas ocultas",
     ed_animations: "Animaciones",
     ed_show_controls: "Controles",
     ed_title_helper: "Vacío: el nombre de la luz",

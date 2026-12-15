@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Efekty",
     ed_show_members: "Światła grupy",
     ed_show_hue_scenes: "Sceny Hue pokoju",
+    ed_exclude: "Ukryte światła",
+    ed_exclude_scenes: "Ukryte sceny",
     ed_animations: "Animacje",
     ed_show_controls: "Sterowanie",
     ed_title_helper: "Puste: nazwa światła",

@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Efekty",
     ed_show_members: "Svetlá skupiny",
     ed_show_hue_scenes: "Scény Hue miestnosti",
+    ed_exclude: "Skryté svetlá",
+    ed_exclude_scenes: "Skryté scény",
     ed_animations: "Animácie",
     ed_show_controls: "Ovládanie",
     ed_title_helper: "Prázdne: názov svetla",

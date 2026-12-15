@@ -81,6 +81,8 @@ export default {
     ed_show_effects: "Efeitos",
     ed_show_members: "Luzes do grupo",
     ed_show_hue_scenes: "Cenas Hue da divisão",
+    ed_exclude: "Luzes ocultas",
+    ed_exclude_scenes: "Cenas ocultas",
     ed_animations: "Animações",
     ed_show_controls: "Comandos",
     ed_title_helper: "Vazio: o nome da luz",
