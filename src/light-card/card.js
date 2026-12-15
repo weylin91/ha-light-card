@@ -85,6 +85,13 @@ export class LightCard extends RcCard {
     );
   }
 
+  // The header of a zone that folds: a button with the zone's icon, its name and a chevron; the folded zones are
+  // kept on the card, so the zone stays folded through every redraw.
+  _fold(key, icon, label) {
+    const open = !this._folded[key];
+    return `<button class="sh fold${key === "members" ? " mh" : ""}" data-fold="${key}" data-k="f-${key}" aria-expanded="${open}">${lcIcon(icon)}<span>${rcEsc(label)}</span><i class="chev${open ? "" : " shut"}">${lcIcon(LC_SVG.chevron)}</i></button>`;
+  }
+
   // A scene's name; a Hue scene is named "<room> <scene>" (Salon Lumineux), the chip keeps the scene alone.
   _sceneName(id) {
     const a = this._hass.states[id].attributes;
@@ -108,6 +115,8 @@ export class LightCard extends RcCard {
       color: lcColorOf(st),
     };
   }
+
+  _folded = {};
 
   // The light's state and what it can do.
   _collect() {
@@ -349,9 +358,11 @@ export class LightCard extends RcCard {
     if (c.show_effects !== false && m.caps.effects.length)
       for (const e of m.caps.effects.filter((x) => !/^(none|off)$/i.test(x)).slice(0, 8))
         chips.push(`<button class="chip${m.effect === e ? " on" : ""}" data-effect="${rcEsc(e)}" data-k="e-${rcEsc(e)}">${lcIcon(LC_SVG.sparkle)}<span>${rcEsc(e)}</span></button>`);
-    for (const s of m.scenes)
-      chips.push(`<button class="chip" data-scene="${rcEsc(s)}" data-k="s-${rcEsc(s)}">${lcIcon(LC_SVG.scene)}<span>${rcEsc(this._sceneName(s))}</span></button>`);
     if (chips.length) out.push(`<div class="chips">${chips.join("")}</div>`);
+    const scenes = [];
+    for (const s of m.scenes)
+      scenes.push(`<button class="chip" data-scene="${rcEsc(s)}" data-k="s-${rcEsc(s)}">${lcIcon(LC_SVG.scene)}<span>${rcEsc(this._sceneName(s))}</span></button>`);
+    if (scenes.length) out.push(`<div class="sec">${this._fold("scenes", LC_SVG.scene, this._t("scenes"))}${this._folded.scenes ? "" : `<div class="chips">${scenes.join("")}</div>`}</div>`);
     return out.join("");
   }
 
@@ -371,7 +382,7 @@ export class LightCard extends RcCard {
     const banner = c.illustration !== false;
     const night = banner && this._night();
     const status = m.none ? "" : this._status(m);
-    const parts = [m.none, m.state, m.kind, m.name, m.sub, m.level, m.color, m.kelvin, m.effect, m.members, m.scenes, m.parts, m.caps, m.power, banner, night, this._dark(), this._lang()];
+    const parts = [m.none, m.state, m.kind, m.name, m.sub, m.level, m.color, m.kelvin, m.effect, m.members, m.scenes, m.parts, m.caps, m.power, this._folded, banner, night, this._dark(), this._lang()];
     if (!this._changed(parts)) return;
     const sub = m.sub ? `<div class="subt">${rcEsc(m.sub)}</div>` : "";
     const head = banner
@@ -389,7 +400,7 @@ export class LightCard extends RcCard {
     const main = `<div class="main">${this._fixture(m)}${this._side(m)}</div>${this._below(m)}`;
     const members =
       c.show_members !== false && m.members.length
-        ? `<div class="sh mh">${lcIcon(LC_SVG.lights)}<span>${rcEsc(this._t("lights"))}</span></div>${m.members.map((x) => this._memberTile(x, m.kind)).join("")}`
+        ? `${this._fold("members", LC_SVG.lights, this._t("lights"))}${this._folded.members ? "" : m.members.map((x) => this._memberTile(x, m.kind)).join("")}`
         : "";
     this._paint(m.state, head + main, members);
     this._fitPill();
@@ -562,6 +573,13 @@ export class LightCard extends RcCard {
     for (const b of root.querySelectorAll(".sw[data-rgb]")) b.addEventListener("click", () => this._call("turn_on", { rgb_color: lcRgb(b.dataset.rgb) }), this._on);
     for (const b of root.querySelectorAll(".chip[data-effect]")) b.addEventListener("click", () => this._call("turn_on", { effect: b.dataset.effect }), this._on);
     for (const b of root.querySelectorAll(".chip[data-scene]")) b.addEventListener("click", () => rcCall(this._hass, "scene", "turn_on", { entity_id: b.dataset.scene }), this._on);
+    for (const b of root.querySelectorAll(".fold")) {
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        this._folded = { ...this._folded, [b.dataset.fold]: !this._folded[b.dataset.fold] };
+        this._render();
+      }, this._on);
+    }
     for (const b of root.querySelectorAll(".mt")) {
       this._bindPress(b, {
         onTap: () => rcCall(this._hass, "homeassistant", "toggle", { entity_id: b.dataset.member }),
@@ -646,6 +664,11 @@ export class LightCard extends RcCard {
     /* The lights of a group: their fixture, name and brightness. */
     .grid { margin-top: 8px; gap: 8px; }
     .mh { grid-column: 1 / -1; margin-top: 6px; }
+    .fold { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: 100%; min-height: 28px; cursor: pointer; font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--secondary-text-color); }
+    .fold svg { width: 15px; height: 15px; flex: none; }
+    .fold:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 6px; }
+    .chev { margin-left: auto; display: inline-flex; transition: transform .2s; }
+    .chev.shut { transform: rotate(-90deg); }
     .mt { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; border-radius: 10px;
           background: var(--secondary-background-color, rgba(127,127,127,.08)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     .mt svg { width: 40px; height: 40px; overflow: visible; }

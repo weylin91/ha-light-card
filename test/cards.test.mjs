@@ -152,6 +152,30 @@ test("area: the lights of an area as one, with the Hue scenes of that area", () 
   assert.deepEqual(json(off._items.scenes), []);
 });
 
+test("fold: the lights and the scenes fold under their header, and stay folded", () => {
+  const card = make("light-card", { area: "dining" });
+  const html = () => card.shadowRoot.innerHTML;
+  const fold = (state) => {
+    card._folded = state;
+    card._render();
+  };
+  assert.match(html(), /data-fold="members" data-k="f-members" aria-expanded="true"/);
+  assert.match(html(), /data-member="light.dining_left"/);
+  assert.match(html(), /data-scene="scene.dining_dimmed"/);
+  fold({ members: true });
+  assert.match(html(), /data-fold="members"[^>]*aria-expanded="false"/);
+  assert.doesNotMatch(html(), /data-member=/);
+  assert.match(html(), /data-scene="scene.dining_dimmed"/);
+  fold({ members: true, scenes: true });
+  assert.match(html(), /data-fold="scenes"[^>]*aria-expanded="false"/);
+  assert.doesNotMatch(html(), /data-scene=/);
+  // Still folded after Home Assistant sends a new state.
+  card.hass = makeHass();
+  assert.doesNotMatch(html(), /data-member=|data-scene=/);
+  fold({});
+  assert.match(html(), /data-member="light.dining_left"/);
+});
+
 test("hue: a room or zone group gets the Hue scenes of its room, besides the configured ones", () => {
   const hass = makeHass();
   hass.states["light.dining_pendants"].attributes.is_hue_group = true;

@@ -4,6 +4,7 @@
 
 ### Features
 - **Areas and Philips Hue rooms** (`area`, `show_hue_scenes`): `area` shows the lights of a Home Assistant area as one card, each with its tile; the Hue scenes of a Hue room or zone (`entity`), or of the `area`, appear as chips with no `scenes` to list — `show_hue_scenes: false` turns that off. Available in every language of the editor.
+- **Foldable zones**: the *Lights* tiles and the *Scenes* chips fold under their header, a chevron on the right; they stay folded while the light changes.
 
 ## 1.2.0 - 2026-12-12
 
