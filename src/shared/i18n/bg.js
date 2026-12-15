@@ -81,8 +81,6 @@ export default {
     ed_show_effects: "Ефекти",
     ed_show_members: "Осветление в групата",
     ed_show_hue_scenes: "Сцени на Hue за стаята",
-    ed_exclude: "Скрити светлини",
-    ed_exclude_scenes: "Скрити сцени",
     ed_animations: "Анимации",
     ed_show_controls: "Управление",
     ed_title_helper: "Празно: името на осветлението",

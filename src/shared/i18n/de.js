@@ -81,8 +81,6 @@ export default {
     ed_show_effects: "Effekte",
     ed_show_members: "Lichter der Gruppe",
     ed_show_hue_scenes: "Hue-Szenen des Raums",
-    ed_exclude: "Ausgeblendete Lichter",
-    ed_exclude_scenes: "Ausgeblendete Szenen",
     ed_animations: "Animationen",
     ed_show_controls: "Bedienelemente",
     ed_title_helper: "Leer: der Name des Lichts",

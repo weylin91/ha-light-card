@@ -6,8 +6,6 @@ export const lcSchema = (booleans) => (lang) => [
   { name: "power_entity", selector: { entity: { domain: "sensor", device_class: "power" } } },
   { name: "area", selector: { area: {} } },
   { name: "entities", selector: { entity: { domain: "light", multiple: true } } },
-  { name: "exclude", selector: { entity: { domain: "light", multiple: true } } },
-  { name: "exclude_scenes", selector: { entity: { domain: "scene", multiple: true } } },
   { name: "title", selector: { text: {} } },
   { name: "navigation_path", selector: { navigation: {} } },
   { name: "tap_action", selector: { ui_action: { default_action: "toggle" } } },

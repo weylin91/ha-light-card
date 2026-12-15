@@ -81,8 +81,6 @@ export default {
     ed_show_effects: "Effekter",
     ed_show_members: "Gruppens lampor",
     ed_show_hue_scenes: "Hue-scener i rummet",
-    ed_exclude: "Dolda lampor",
-    ed_exclude_scenes: "Dolda scener",
     ed_animations: "Animationer",
     ed_show_controls: "Reglage",
     ed_title_helper: "Tomt: ljusets namn",

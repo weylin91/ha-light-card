@@ -81,8 +81,6 @@ export default {
     ed_show_effects: "Effektek",
     ed_show_members: "A csoport lámpái",
     ed_show_hue_scenes: "A szoba Hue-jelenetei",
-    ed_exclude: "Rejtett lámpák",
-    ed_exclude_scenes: "Rejtett jelenetek",
     ed_animations: "Animációk",
     ed_show_controls: "Vezérlők",
     ed_title_helper: "Üres: a lámpa neve",

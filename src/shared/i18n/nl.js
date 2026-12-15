@@ -81,8 +81,6 @@ export default {
     ed_show_effects: "Effecten",
     ed_show_members: "Lampen van de groep",
     ed_show_hue_scenes: "Hue-scènes van de kamer",
-    ed_exclude: "Verborgen lampen",
-    ed_exclude_scenes: "Verborgen scènes",
     ed_animations: "Animaties",
     ed_show_controls: "Bediening",
     ed_title_helper: "Leeg: de naam van de lamp",
