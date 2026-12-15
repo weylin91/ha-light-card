@@ -67,18 +67,30 @@ export class LightCard extends RcCard {
   }
 
   // The Hue scenes of the light group (a Hue room or zone) or of the area: the scene entities of the Hue integration
-  // whose `group_name` is the name of the room or of the area, so every scene of the room is one tap away.
-  _hueScenes(st, area) {
+  // whose `group_name` is the name of the room, or which sit in the configured area (a Hue room and its area may be
+  // named differently), so every scene of the room is one tap away.
+  _hueScenes(st, areaId) {
     const h = this._hass;
     if (this._config.show_hue_scenes === false) return [];
-    const names = [st?.attributes.is_hue_group ? st.attributes.friendly_name : null, area].filter(Boolean).map((n) => n.toLowerCase());
-    if (!names.length) return [];
-    return rcMemo((this._memo ||= {}), `hue:${names.join("|")}`, [h.entities, h.states], () =>
+    const room = st?.attributes.is_hue_group ? String(st.attributes.friendly_name ?? "").toLowerCase() : "";
+    const name = areaId ? String(h.areas?.[areaId]?.name ?? "").toLowerCase() : "";
+    if (!room && !areaId) return [];
+    return rcMemo((this._memo ||= {}), `hue:${room}|${areaId}`, [h.entities, h.states], () =>
       Object.keys(h.entities || {}).filter((e) => {
         const a = e.startsWith("scene.") && h.entities[e].platform === "hue" && h.states[e]?.attributes;
-        return a && names.includes(String(a.group_name ?? "").toLowerCase());
+        if (!a) return false;
+        const group = String(a.group_name ?? "").toLowerCase();
+        return (room && group === room) || (areaId && (this._areaOf(e) === areaId || group === name));
       }),
     );
+  }
+
+  // A scene's name; a Hue scene is named "<room> <scene>" (Salon Lumineux), the chip keeps the scene alone.
+  _sceneName(id) {
+    const a = this._hass.states[id].attributes;
+    const name = a.friendly_name || id;
+    const room = a.group_name;
+    return room && name.length > room.length + 1 && name.toLowerCase().startsWith(`${room.toLowerCase()} `) ? name.slice(room.length + 1) : name;
   }
 
   // A member of the group as a { id, name, on, level, color } for its tile and its part of the fixture.
@@ -144,7 +156,7 @@ export class LightCard extends RcCard {
       colorMode: a.color_mode,
       effect,
       members,
-      scenes: [...new Set([...(c.scenes || []).map((x) => (typeof x === "string" ? x : x?.entity)), ...this._hueScenes(st, areaName)])].filter((x) => h.states[x]),
+      scenes: [...new Set([...(c.scenes || []).map((x) => (typeof x === "string" ? x : x?.entity)), ...this._hueScenes(st, c.area)])].filter((x) => h.states[x]),
       parts,
       lit: members.filter((m) => m.on).length,
       ...this._power(id),
@@ -338,7 +350,7 @@ export class LightCard extends RcCard {
       for (const e of m.caps.effects.filter((x) => !/^(none|off)$/i.test(x)).slice(0, 8))
         chips.push(`<button class="chip${m.effect === e ? " on" : ""}" data-effect="${rcEsc(e)}" data-k="e-${rcEsc(e)}">${lcIcon(LC_SVG.sparkle)}<span>${rcEsc(e)}</span></button>`);
     for (const s of m.scenes)
-      chips.push(`<button class="chip" data-scene="${rcEsc(s)}" data-k="s-${rcEsc(s)}">${lcIcon(LC_SVG.scene)}<span>${rcEsc(this._hass.states[s].attributes.friendly_name || s)}</span></button>`);
+      chips.push(`<button class="chip" data-scene="${rcEsc(s)}" data-k="s-${rcEsc(s)}">${lcIcon(LC_SVG.scene)}<span>${rcEsc(this._sceneName(s))}</span></button>`);
     if (chips.length) out.push(`<div class="chips">${chips.join("")}</div>`);
     return out.join("");
   }

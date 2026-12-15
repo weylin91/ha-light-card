@@ -143,6 +143,11 @@ test("area: the lights of an area as one, with the Hue scenes of that area", () 
   const html = card.shadowRoot.innerHTML;
   assert.match(html, /data-scene="scene.dining_dimmed"/);
   assert.doesNotMatch(html, /scene.living_bright/);
+  assert.match(html, /<span>Dimmed<\/span>/);
+  // A Hue room named differently from its area: the scene is found by the area it sits in.
+  const hass = makeHass();
+  hass.states["scene.dining_dimmed"].attributes.group_name = "Dining";
+  assert.deepEqual(json(make("light-card", { area: "dining" }, hass)._items.scenes), ["scene.dining_dimmed"]);
   const off = make("light-card", { area: "dining", show_hue_scenes: false });
   assert.deepEqual(json(off._items.scenes), []);
 });
