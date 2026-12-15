@@ -663,12 +663,12 @@ export class LightCard extends RcCard {
     .chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* The lights of a group: their fixture, name and brightness. */
     .grid { margin-top: 8px; gap: 8px; }
-    .mh { grid-column: 1 / -1; margin-top: 6px; }
     .fold { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: 100%; min-height: 28px; cursor: pointer; font-size: 12px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--secondary-text-color); }
     .fold svg { width: 15px; height: 15px; flex: none; }
     .fold:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; border-radius: 6px; }
     .chev { margin-left: auto; display: inline-flex; transition: transform .2s; }
     .chev.shut { transform: rotate(-90deg); }
+    .fold.mh { grid-column: 1 / -1; margin-top: 6px; }
     .mt { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 10px; border-radius: 10px;
           background: var(--secondary-background-color, rgba(127,127,127,.08)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     .mt svg { width: 40px; height: 40px; overflow: visible; }

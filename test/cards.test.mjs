@@ -160,6 +160,9 @@ test("fold: the lights and the scenes fold under their header, and stay folded",
     card._render();
   };
   assert.match(html(), /data-fold="members" data-k="f-members" aria-expanded="true"/);
+  // The header spans the grid whatever the order of the rules (the button resets its own).
+  const css = html().replace(/\s+/g, " ");
+  assert.ok(css.indexOf(".fold.mh { grid-column: 1 / -1") > css.indexOf(".fold { all: unset"));
   assert.match(html(), /data-member="light.dining_left"/);
   assert.match(html(), /data-scene="scene.dining_dimmed"/);
   fold({ members: true });
